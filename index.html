@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agropecuaria El Finquero - Transformación Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-out;
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .slide-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            height: 85vh;
+            overflow-y: auto;
+        }
+        
+        /* SLIDE 1 - PORTADA */
+        .slide-portada .slide-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .slide-portada h1 {
+            font-size: 4em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .slide-portada .icon-main {
+            font-size: 6em;
+            margin-bottom: 30px;
+        }
+        
+        .slide-portada h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 40px;
+        }
+        
+        .slide-portada .equipo {
+            margin-top: 50px;
+            font-size: 1.3em;
+            color: #666;
+        }
+        
+        /* SLIDE 2 - IDENTIFICACIÓN DEL RETO */
+        .slide h1 {
+            font-size: 2.8em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .organizacion-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .info-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .info-card p, .info-card ul {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        
+        .info-card ul {
+            list-style-position: inside;
+        }
+        
+        .problema-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .problema-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .problema-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .problema-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.15em;
+        }
+        
+        .problema-box li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* SLIDE 3 - DOFA */
+        .dofa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .dofa-card {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 280px;
+        }
+        
+        .dofa-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dofa-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .dofa-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .dofa-card li:before {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .debilidades {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+        
+        .debilidades li:before {
+            content: "▼";
+        }
+        
+        .oportunidades {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+        }
+        
+        .oportunidades li:before {
+            content: "★";
+        }
+        
+        .fortalezas {
+            background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
+            color: white;
+        }
+        
+        .fortalezas li:before {
+            content: "✓";
+        }
+        
+        .amenazas {
+            background: linear-gradient(135deg, #ffd93d 0%, #ff922b 100%);
+            color: white;
+        }
+        
+        .amenazas li:before {
+            content: "⚡";
+        }
+        
+        /* SLIDE 4 - ESTRATEGIAS */
+        .estrategias-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .estrategia-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .estrategia-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .estrategia-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .estrategia-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .estrategia-card li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        /* SLIDE 5 - SOLUCIÓN */
+        .solucion-hero {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .solucion-hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .solucion-hero p {
+            font-size: 1.3em;
+        }
+        
+        .arquitectura-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .flow-item {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .flow-item .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .flow-item h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        /* SLIDE 6 - REQUERIMIENTOS */
+        .req-section {
+            margin-bottom: 30px;
+        }
+        
+        .req-section h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .req-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .req-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .req-card h4 {
+            color: #2d3748;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .req-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* SLIDE 7 - TRELLO */
+        .trello-preview {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .trello-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .trello-column {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .trello-column h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .trello-card-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            border-left: 3px solid #667eea;
+        }
+        
+        /* SLIDE 8 - BENEFICIOS */
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .beneficio-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .beneficio-card .icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+        
+        .beneficio-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .beneficio-card p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .beneficio-card .stat {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #ffd93d;
+        }
+        
+        /* SLIDE 9 - IMPLEMENTACIÓN */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 60px;
+            bottom: -40px;
+            width: 3px;
+            background: #667eea;
+        }
+        
+        .timeline-item:last-child:before {
+            display: none;
+        }
+        
+        .timeline-number {
+            background: #667eea;
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .timeline-content h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .timeline-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+        
+        .timeline-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #51cf66;
+            font-weight: bold;
+        }
+        
+        /* SLIDE 10 - CIERRE */
+        .slide-cierre .slide-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .slide-cierre h1 {
+            font-size: 3.5em;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+        
+        .slide-cierre .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 1.5em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .slide-cierre .cta {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* NAVEGACIÓN */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: #667eea;
+            border: 2px solid #667eea;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: #5568d3;
+            border-color: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .nav-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #999;
+            border-color: #999;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1000;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 1200px) {
+            .slide-content {
+                padding: 30px;
+            }
+            
+            .dofa-grid,
+            .estrategias-container,
+            .req-grid,
+            .beneficios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trello-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
+    </div>
+    
+    <div class="slides-container">
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide active slide-portada">
+            <div class="slide-content">
+                <div class="icon-main">🌾</div>
+                <h1>Agropecuaria El Finquero</h1>
+                <h2>Transformación Digital mediante Chatbot Inteligente + CRM</h2>
+                <div class="equipo">
+                    <p>Felipe Mendoza Peláez</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 2: IDENTIFICACIÓN DEL RETO -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>📊 Identificación y Documentación del Reto</h1>
+                
+                <div class="organizacion-info">
+                    <div class="info-card">
+                        <h3>🏢 Organización</h3>
+                        <p><strong>Nombre:</strong> Agropecuaria El Finquero</p>
+                        <p><strong>Sector:</strong> Comercio agropecuario especializado</p>
+                        <p><strong>Antigüedad:</strong> 40 años en el mercado</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>📦 Productos y Servicios</h3>
+                        <ul>
+                            <li>Productos para grandes especies</li>
+                            <li>Productos para medianas especies</li>
+                            <li>Productos para pequeñas especies</li>
+                            <li>Agroinsumos para producción agrícola</li>
+                            <li>Servicio de domicilios</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="problema-box">
+                    <h3>🎯 Problema Principal</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.2em;"><strong>40 años operando de forma manual sin soluciones tecnológicas</strong></p>
+                    <ul>
+                        <li>Gestión de domicilios por WhatsApp ineficiente</li>
+                        <li>Tiempo de respuesta muy lento</li>
+                        <li>Clientes desisten de comprar por demoras</li>
+                        <li>Sin registro estructurado de clientes</li>
+                        <li>Ausencia de métricas y trazabilidad</li>
+                        <li>Pérdida constante de oportunidades de venta</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 3: ANÁLISIS DOFA -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>🔍 Análisis DOFA</h1>
+                
+                <div class="dofa-grid">
+                    <div class="dofa-card debilidades">
+                        <h3>▼ Debilidades</h3>
+                        <ul>
+                            <li>Procesos 100% manuales</li>
+                            <li>Tiempo de respuesta lento</li>
+                            <li>Sin base de datos de clientes</li>
+                            <li>Sin visibilidad de inventario</li>
+                            <li>Personal no capacitado en TI</li>
+                            <li>Sin métricas ni KPIs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dofa-card oportunidades">
+                        <h3>★ Oportunidades</h3>
+                        <ul>
+                            <li>Demanda creciente de domicilios</li>
+                            <li>Clientes usan WhatsApp</li>
+                            <li>Sector agro en crecimiento</li>
+                            <li>Baja competencia digitalizada</li>
+                            <li>Expandir cobertura geográfica</li>
+                            <li>Tendencia a lo digital en retail</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dofa-card fortalezas">
+                        <h3>✓ Fortalezas</h3>
+                        <ul>
+                            <li>40 años de experiencia</li>
+                            <li>Base de clientes fidelizada</li>
+                            <li>Variedad de productos</li>
+                            <li>Reconocimiento local</li>
+                            <li>Canal WhatsApp activo</li>
+                            <li>Conocimiento especializado</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dofa-card amenazas">
+                        <h3>⚡ Amenazas</h3>
+                        <ul>
+                            <li>Competidores digitalizados</li>
+                            <li>E-commerce agropecuario</li>
+                            <li>Cambio de hábitos de compra</li>
+                            <li>Expectativas de servicio inmediato</li>
+                            <li>Obsolescencia del modelo actual</li>
+                            <li>Pérdida de relevancia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 4: ESTRATEGIAS -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>🎯 Estrategias Derivadas del DOFA</h1>
+                
+                <div class="estrategias-container">
+                    <div class="estrategia-card">
+                        <h3>💪 Estrategias FO (Fortalezas + Oportunidades)</h3>
+                        <ul>
+                            <li>Aprovechar base de clientes para pilotear soluciones digitales</li>
+                            <li>Usar conocimiento del sector para CRM personalizado</li>
+                            <li>Capitalizar uso de WhatsApp para automatización</li>
+                            <li>Expandir cobertura con sistema escalable</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="estrategia-card">
+                        <h3>🔧 Estrategias DO (Debilidades + Oportunidades)</h3>
+                        <ul>
+                            <li>Implementar tecnología para capturar demanda creciente</li>
+                            <li>Digitalizar procesos para competir con nuevos modelos</li>
+                            <li>Capacitar personal en herramientas digitales</li>
+                            <li>Crear ventaja competitiva mediante tecnología</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="estrategia-card">
+                        <h3>🛡️ Estrategias FA (Fortalezas + Amenazas)</h3>
+                        <ul>
+                            <li>Diferenciarse con servicio rápido tecnológico</li>
+                            <li>Usar experiencia para sistema inteligente de recomendaciones</li>
+                            <li>Fidelizar base antes de llegada de competidores</li>
+                            <li>Modernizar manteniendo esencia del negocio</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="estrategia-card">
+                        <h3>⚠️ Estrategias DA (Debilidades + Amenazas)</h3>
+                        <ul>
+                            <li>Urgencia de digitalizar para mantener relevancia</li>
+                            <li>Implementar soluciones accesibles y escalables</li>
+                            <li>Adoptar estándares digitales inmediatamente</li>
+                            <li>Transformarse antes de quedar obsoletos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 5: SOLUCIÓN PROPUESTA -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>💡 Solución Tecnológica Propuesta</h1>
+                
+                <div class="solucion-hero">
+                    <h2>🤖 Chatbot Inteligente + CRM Salesforce</h2>
+                    <p>Sistema integrado de atención automatizada con gestión centralizada de clientes</p>
+                </div>
+                
+                <div class="arquitectura-flow">
+                    <div class="flow-item">
+                        <div class="icon">💬</div>
+                        <h4>Cliente</h4>
+                        <p>Hace pedido vía WhatsApp</p>
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-item">
+                        <div class="icon">🤖</div>
+                        <h4>Chatbot IA</h4>
+                        <p>Respuesta < 5 seg<br>Disponible 24/7</p>
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-item">
+                        <div class="icon">📊</div>
+                        <h4>CRM Salesforce</h4>
+                        <p>Gestión de clientes<br>y pedidos</p>
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-item">
+                        <div class="icon">📦</div>
+                        <h4>Inventario*</h4>
+                        <p>Consultas en<br>tiempo real</p>
+                    </div>
+                </div>
+                
+                <div class="info-card" style="margin-top: 30px;">
+                    <h3>🔧 Componentes Principales</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h4 style="color: #667eea; margin-bottom: 10px;">Chatbot con IA</h4>
+                            <ul style="padding-left: 20px;">
+                                <li>WhatsApp Business API</li>
+                                <li>Procesamiento de lenguaje natural</li>
+                                <li>Respuestas automáticas</li>
+                                <li>Captura de pedidos</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #667eea; margin-bottom: 10px;">Salesforce CRM</h4>
+                            <ul style="padding-left: 20px;">
+                                <li>Gestión centralizada</li>
+                                <li>Historial de pedidos</li>
+                                <li>Segmentación de clientes</li>
+                                <li>Dashboard de métricas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; color: #999; margin-top: 20px; font-size: 0.95em;">
+                    *Integración de inventario en Fase 2 de implementación
+                </p>
+            </div>
+        </div>
+        
+        <!-- SLIDE 6: REQUERIMIENTOS FUNCIONALES -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>📋 Requerimientos Mínimos Esperados</h1>
+                
+                <div class="req-section">
+                    <h3>Requerimientos Funcionales</h3>
+                    <div class="req-grid">
+                        <div class="req-card">
+                            <h4>RF1 - Chatbot de WhatsApp</h4>
+                            <p>• Recibir y procesar pedidos automáticamente<br>
+                            • Responder en menos de 5 segundos<br>
+                            • Entender variaciones en pedidos (NLP)<br>
+                            • Confirmar pedidos y enviar resumen<br>
+                            • Transferir a humano cuando sea necesario</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RF2 - Integración con CRM</h4>
+                            <p>• Crear/actualizar clientes automáticamente<br>
+                            • Almacenar historial de conversaciones<br>
+                            • Generar oportunidades de venta<br>
+                            • Permitir segmentación de clientes<br>
+                            • Registrar métricas de atención</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RF3 - Gestión de Pedidos</h4>
+                            <p>• Generar orden en Salesforce<br>
+                            • Asignar estados al pedido<br>
+                            • Notificar actualizaciones al cliente<br>
+                            • Permitir cancelación o modificación<br>
+                            • Trazabilidad completa</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RF4 - Dashboard y Reportes</h4>
+                            <p>• Mostrar KPIs en tiempo real<br>
+                            • Generar reportes de ventas<br>
+                            • Identificar productos más solicitados<br>
+                            • Mostrar tendencias de demanda<br>
+                            • Métricas de conversión</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="req-section" style="margin-top: 30px;">
+                    <h3>Requerimientos No Funcionales</h3>
+                    <div class="req-grid">
+                        <div class="req-card">
+                            <h4>RNF1 - Rendimiento</h4>
+                            <p>• Tiempo de respuesta < 5 segundos<br>
+                            • Disponibilidad del sistema: 99.5%<br>
+                            • 50+ conversaciones simultáneas</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RNF2 - Usabilidad</h4>
+                            <p>• Interfaz conversacional natural<br>
+                            • Sin instalación de apps adicionales<br>
+                            • Opciones de menú claras</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RNF3 - Seguridad</h4>
+                            <p>• Encriptación de datos<br>
+                            • Cumplimiento de protección de datos<br>
+                            • Respaldos automáticos diarios</p>
+                        </div>
+                        
+                        <div class="req-card">
+                            <h4>RNF4 - Escalabilidad</h4>
+                            <p>• Arquitectura modular<br>
+                            • Expansión a otros canales<br>
+                            • Agregar funcionalidades fácilmente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 7: TABLERO TRELLO -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>📊 Gestión del Proyecto - Tablero Trello</h1>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <p style="font-size: 1.2em; color: #666; margin-bottom: 20px;">
+                        Accede al tablero completo del proyecto en Trello
+                    </p>
+                    <iframe 
+                        src="https://trello.com/b/QwTgRoWp.html" 
+                        style="width: 100%; height: 600px; border: 3px solid #667eea; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);"
+                        frameborder="0">
+                    </iframe>
+                    <a 
+                        href="https://trello.com/b/QwTgRoWp/%F0%9F%93%8A-gestion-del-proyecto" 
+                        target="_blank" 
+                        style="display: inline-block; margin-top: 20px; padding: 15px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 1.1em; box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4); transition: all 0.3s;"
+                        onmouseover="this.style.background='#5568d3'; this.style.transform='translateY(-2px)'"
+                        onmouseout="this.style.background='#667eea'; this.style.transform='translateY(0)'">
+                        🔗 Abrir Tablero en Trello
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 8: BENEFICIOS E IMPACTO -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>🎯 Beneficios e Impacto Esperado</h1>
+                
+                <div class="beneficios-grid">
+                    <div class="beneficio-card">
+                        <div class="icon">⚡</div>
+                        <h3>Velocidad</h3>
+                        <p>Respuesta inmediata 24/7</p>
+                        <div class="stat">< 5 seg</div>
+                        <p>vs. varios minutos actuales</p>
+                    </div>
+                    
+                    <div class="beneficio-card">
+                        <div class="icon">📈</div>
+                        <h3>Incremento en Ventas</h3>
+                        <p>Proyección de aumento</p>
+                        <div class="stat">+25%</div>
+                        <p>en pedidos a domicilio</p>
+                    </div>
+                    
+                    <div class="beneficio-card">
+                        <div class="icon">✅</div>
+                        <h3>Conversión</h3>
+                        <p>Mejora en tasa de conversión</p>
+                        <div class="stat">+30%</div>
+                        <p>menos abandono de pedidos</p>
+                    </div>
+                    
+                    <div class="beneficio-card">
+                        <div class="icon">📊</div>
+                        <h3>Datos Estructurados</h3>
+                        <p>Base de clientes completa</p>
+                        <div class="stat">100%</div>
+                        <p>trazabilidad y métricas</p>
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin-top: 30px;">
+                    <h3 style="color: #667eea; font-size: 1.8em; margin-bottom: 20px; text-align: center;">📊 KPIs de Éxito</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                        <div>
+                            <h4 style="color: #2d3748; margin-bottom: 10px;">Operacionales</h4>
+                            <p style="color: #666;">• Disponibilidad: 99.5%<br>
+                            • Precisión bot: >90%<br>
+                            • Escalamiento: <15%</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #2d3748; margin-bottom: 10px;">Comerciales</h4>
+                            <p style="color: #666;">• Ventas: +25%<br>
+                            • Conversión: +30%<br>
+                            • Abandono: -40%</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #2d3748; margin-bottom: 10px;">Cliente</h4>
+                            <p style="color: #666;">• NPS mejorado<br>
+                            • Satisfacción: >85%<br>
+                            • Retención aumentada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 9: PLAN DE IMPLEMENTACIÓN -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>🚀 Plan de Implementación</h1>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-content">
+                            <h3>Fase 1: Chatbot + CRM Básico (2-3 meses)</h3>
+                            <ul>
+                                <li>Configuración WhatsApp Business API</li>
+                                <li>Desarrollo e implementación del chatbot con IA</li>
+                                <li>Configuración Salesforce CRM Essentials</li>
+                                <li>Integración bidireccional WhatsApp-Salesforce</li>
+                                <li>Migración de datos existentes de clientes</li>
+                                <li>Capacitación del equipo</li>
+                                <li>Pruebas piloto con clientes seleccionados</li>
+                                <li>Lanzamiento oficial</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-content">
+                            <h3>Fase 2: Integración de Inventario (4-6 meses)</h3>
+                            <ul>
+                                <li>Implementación de sistema de inventario en Salesforce</li>
+                                <li>Conexión bot con base de datos de productos</li>
+                                <li>Consultas en tiempo real de disponibilidad</li>
+                                <li>Sistema de alertas de stock bajo</li>
+                                <li>Recomendaciones inteligentes de productos</li>
+                                <li>Optimización basada en datos de Fase 1</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-content">
+                            <h3>Fase 3: Expansión y Optimización (6-12 meses)</h3>
+                            <ul>
+                                <li>Expansión a otros canales (Instagram, Web)</li>
+                                <li>Implementación de e-commerce integrado</li>
+                                <li>Analytics avanzado con IA predictiva</li>
+                                <li>Automatización completa de procesos</li>
+                                <li>Sistema de recomendaciones personalizadas</li>
+                                <li>Programa de fidelización digital</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 10: CIERRE -->
+        <div class="slide slide-cierre">
+            <div class="slide-content">
+                <h1>🎯 Conclusión</h1>
+                
+                <div class="highlight">
+                    Transformaremos <strong>40 años de operación manual</strong> en un modelo digitalizado y eficiente, comenzando por resolver el punto de dolor más crítico: <strong>la atención de domicilios por WhatsApp</strong>
+                    <br><br>
+                    Esta solución no solo resolverá el problema inmediato, sino que sentará las <strong>bases para una transformación digital completa</strong> que permitirá a Agropecuaria El Finquero <strong>crecer, competir y prosperar</strong> en el mercado actual.
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                    <h3 style="color: #2d3748; font-size: 1.6em; margin-bottom: 20px; text-align: center;">🎁 Valor Entregado</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center;">
+                        <div>
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">⚡</div>
+                            <strong style="color: #667eea;">Inmediatez</strong>
+                        </div>
+                        <div>
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">📊</div>
+                            <strong style="color: #667eea;">Datos</strong>
+                        </div>
+                        <div>
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">📈</div>
+                            <strong style="color: #667eea;">Crecimiento</strong>
+                        </div>
+                        <div>
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🚀</div>
+                            <strong style="color: #667eea;">Escalabilidad</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta">¿Preguntas?</div>
+                <p style="margin-top: 20px; font-size: 1.2em; color: #666;">Estamos listos para la siguiente fase de este proyecto</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">↑ Anterior</button>
+        <button class="nav-btn" id="nextBtn">↓ Siguiente</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = n;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        // Event listeners para botones
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                nextSlide();
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+            if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            }
+            if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+        
+        // Inicializar
+        showSlide(0);
+    </script>
+</body>
+</html>
